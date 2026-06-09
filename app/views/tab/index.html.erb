@@ -1,0 +1,24 @@
+<div class="bubble">
+  <h class="header">
+    Tabs (Due)
+  </h>
+  <ul class="border-list">
+    <% Tab.where("amount_due >= 10").each do |tab| %>
+      <li class="list-element transform hover:-translate-y-0.5 rounded border-white/75" onclick="
+        <%= "window.location = \"#{url_for(tab)}\"" %>">
+        <%= tab.account %>
+      </li>
+    <% end %>
+  </ul>
+  <br>
+  <br>
+  <ul class="border-list">
+    <% Tab.where("amount_due < 10").each do |tab| %>
+      <li class="list-element transform hover:-translate-y-0.5 rounded border-white/75" onclick="
+        <%= "window.location = \"#{url_for(tab)}\"" %>">
+        <%= tab.account %>
+      </li>
+    <% end %>
+  </ul>
+
+</div>

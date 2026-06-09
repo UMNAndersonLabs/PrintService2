@@ -1,0 +1,14 @@
+<div class="bubble">
+  <h class="header">
+    ALL USERS
+  </h>
+  <ul class="border-list">
+    <% @users.each do |user| %>
+      <li class="list-element transform hover:-translate-y-0.5 rounded border-white/75" onclick="
+        <%= "window.location = \"#{url_for(user)}\"" %>">
+        <%= user.name %>
+      </li>
+    <% end %>
+  </ul>
+
+</div>

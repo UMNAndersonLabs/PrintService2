@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html class="bg-gray-800" lang="en">
+<head>
+  <title><%= content_for(:title) || "Print Service" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Print Service">
+  <meta name="mobile-web-app-capable" content="yes">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <header class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-b-2xl p-6 sticky top-0 z-30">
+    <div class="flex items-center justify-between">
+      <span class="font-bold text-white text-xl">ALABS Print Service</span>
+      <% if @authenticated %>
+        <nav class="flex gap-6">
+          <a href="../order/new" class="text-gray-400 hover:text-white">New Print Request</a>
+          <% if @privileged %>
+            <a href="../material" class="text-gray-400 hover:text-white">Materials</a>
+            <a href="../user" class="text-gray-400 hover:text-white">Users</a>
+            <a href="../tab" class="text-gray-400 hover:text-white">Billing</a>
+          <% end %>
+          <a href="#" class="text-gray-400 hover:text-white">Contact</a>
+        </nav>
+      <% end %>
+    </div>
+  </header>
+
+
+  <%= yield :head %>
+
+  <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+  <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+
+  <%# Includes all stylesheet files in app/assets/stylesheets %>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+
+</head>
+
+<body>
+<main class="container mx-auto mt-28 px-5 flex">
+  <%= yield %>
+</main>
+</body>
+</html>

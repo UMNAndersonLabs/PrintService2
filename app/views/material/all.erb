@@ -1,0 +1,60 @@
+<div class="bubble">
+  <h3 class="header-three">
+    Materials available to users
+  </h3>
+  <ul class="border-list">
+    <% @materials.each do |mat| %>
+      <li class="list-element transform hover:-translate-y-0.5 rounded border-white/75" onclick="editMaterial(<%=mat.id%>)">
+        <div class="flex min-w-full">
+          <p class="w-full">
+            <%= mat.name %>
+            <% if mat.hidden %>
+              <%= " (Cannot be selected for orders)" %>
+            <% end %>
+          </p>
+          <p class="text-right w-full">
+            <%= "#{mat.price} dollars per gram" %></p>
+        </div>
+        <h3 class="border border-blue-500/20"></h3>
+        <div class="min-w-full flex-col py-3">
+          <p class="w-auto float-left">
+            <% mat.colors.to_s.split(",").each do |color| %>
+              <%= color + " / " %>
+            <% end %>
+          </p>
+          <p class="float-right">
+            <%= "Prints on #{mat.printer.name} printers" %>
+          </p>
+        </div>
+      </li>
+    <% end %>
+    <li class="list-element transform hover:-translate-y-0.5 rounded border-white/75" onclick="newMaterial()">
+      <div class="flex min-w-full">
+        <p class="w-full">
+          Make a New Material
+        </p>
+        <p class="text-right w-full">
+          Use a new price</p>
+      </div>
+      <h3 class="border"></h3>
+      <p class="w-full">
+        With any colors you would like
+      </p>
+    </li>
+  </ul>
+
+</div>
+<script>//TESTING ONLYYYYYY
+// setTimeout(function () {
+//     window.location.reload(1);
+// }, 3000);
+</script>
+<script>
+    function editMaterial(id) {
+        window.location.href = "/material/" + id;
+    }
+
+    function newMaterial() {
+        window.location.href = "/material/new";
+    }
+</script>

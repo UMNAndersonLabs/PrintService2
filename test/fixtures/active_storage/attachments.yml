@@ -1,0 +1,4 @@
+benchy_for_big_cost:
+  name: active_storage_attachment
+  record: big_cost (SlicedFile)
+  blob: benchy_storage_blob

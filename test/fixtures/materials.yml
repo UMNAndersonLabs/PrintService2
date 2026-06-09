@@ -1,0 +1,30 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: materials
+#
+#  id         :integer          not null, primary key
+#  colors     :string
+#  hidden     :boolean
+#  name       :string
+#  price      :float
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  printer_id :integer
+#
+one:
+  id: 1
+  name: "PLA"
+  price: 1.5
+  colors: "bLack,blUe,grEEn,yElLoW,ORANGE, lIGHT bLUE ,cy an"
+  hidden: false
+  printer_id: 1
+
+two:
+  id: 2
+  name: "Stratasys Support"
+  price: 3.14
+  colors: "w h i t e"
+  hidden: true
+  printer_id: 2

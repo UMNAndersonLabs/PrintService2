@@ -1,0 +1,16 @@
+<div class="bubble min-w-fit w-80 mx-auto">
+  <h class="header">
+    Welcome to the ALABS Print Service
+  </h>
+  <br>
+  <br>
+  <h3 class="header-three">
+    This site requires users to be logged in.
+    <br>
+    Please sign in with Google to begin.
+  </h3>
+  <br>
+  <br>
+  <%= google_sign_in_button 'Sign in with my Google account', proceed_to: "/auth_session/create",
+                            data: { turbo: "false" }, class: "gradient-button" %>
+</div>

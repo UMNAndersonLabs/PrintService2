@@ -1,0 +1,40 @@
+<div class="bubble">
+  <h3 class="header-three">
+    Define a new material
+    <h3 class="border m-2"></h3>
+    <%= form_for @material, url: "/material/create" do |f| %>
+      <%= f.text_field :name, class: "textbox-small transform hover:-translate-y-0.5", placeholder: "Material name/type", :autocomplete => :off %>
+      <h3 class="border m-2"></h3>
+      <%= f.number_field :price, class: "textbox-small transform hover:-translate-y-0.5", placeholder: "Cost in dollars per gram (do the math)", :autocomplete => :off, :step => "any" %>
+      <h3 class="border m-2"></h3>
+      <%= f.text_field :colors, class: "textbox-small transform hover:-translate-y-0.5", placeholder: "Color variants", :autocomplete => :off %>
+      <h3 class="border m-2"></h3>
+      <div class="relative">
+        <%= f.select :printer_id, Printer.all.collect { |p| [p.name, p.id] }, {}, class: "dropdown" %>
+        <label for="material_printer" class="dropdown-label">
+          What printer is used for this material?
+        </label>
+      </div>
+      <h3 class="border m-2"></h3>
+      <label class="inline-flex items-center gap-3 cursor-pointer group">
+        <span class="text-sm text-white/80 group-hover:text-white transition-colors duration-300">Restrict users from requesting prints with this material? </span>
+        <%= f.check_box :hidden, class: "checkbox-generic" %>
+      </label>
+      <h3 class="border m-2"></h3>
+
+      <div class="flex">
+        <button class="gradient-button px-3" type=submit>Create Material</button>
+        <h3 class="border m-2"></h3>
+        <button onclick="Home()" class="gradient-button px-3 from-orange-500 to-red-600 hover:shadow-red-500/50">Cancel</button>
+      </div>
+    <% end %>
+
+
+  </h3>
+</div>
+<script>
+    function Home() {
+        window.location.href = "/material"
+    }
+</script>
+

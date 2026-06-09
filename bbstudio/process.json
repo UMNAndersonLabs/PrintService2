@@ -1,0 +1,318 @@
+{
+  "type": "process",
+  "name": "0.30mm Standard @BBL X1C",
+  "from": "system",
+  "setting_id": "GP004",
+  "instantiation": "true",
+  "description": "It has a general layer height, and results in general layer lines and printing quality. It is suitable for most general printing cases.",
+  "bridge_speed": [
+    "50",
+    "50"
+  ],
+  "default_acceleration": [
+    "10000",
+    "10000"
+  ],
+  "enable_overhang_speed": [
+    "1",
+    "1"
+  ],
+  "enable_height_slowdown": [
+    "0",
+    "0"
+  ],
+  "layer_height": "0.30",
+  "gap_infill_speed": [
+    "250",
+    "250"
+  ],
+  "initial_layer_speed": [
+    "50",
+    "50"
+  ],
+  "inner_wall_speed": [
+    "300",
+    "400"
+  ],
+  "internal_solid_infill_speed": [
+    "250",
+    "350"
+  ],
+  "initial_layer_travel_acceleration": [
+    "6000",
+    "6000"
+  ],
+  "initial_layer_acceleration": [
+    "500",
+    "500"
+  ],
+  "initial_layer_infill_speed": [
+    "105",
+    "105"
+  ],
+  "inner_wall_acceleration": [
+    "0",
+    "0"
+  ],
+  "outer_wall_speed": [
+    "200",
+    "350"
+  ],
+  "overhang_totally_speed": [
+    "10",
+    "30"
+  ],
+  "outer_wall_acceleration": [
+    "5000",
+    "5000"
+  ],
+  "overhang_1_4_speed": [
+    "0",
+    "0"
+  ],
+  "overhang_2_4_speed": [
+    "50",
+    "50"
+  ],
+  "overhang_3_4_speed": [
+    "30",
+    "30"
+  ],
+  "overhang_4_4_speed": [
+    "10",
+    "10"
+  ],
+  "print_extruder_id": [
+    "1",
+    "1"
+  ],
+  "print_extruder_variant": [
+    "Direct Drive Standard",
+    "Direct Drive High Flow"
+  ],
+  "smooth_coefficient": "150",
+  "sparse_infill_speed": [
+    "270",
+    "370"
+  ],
+  "enable_support": "1",
+  "allow_multicolor_oneplate": "0",
+  "support_interface_speed": [
+    "80",
+    "80"
+  ],
+  "support_speed": [
+    "150",
+    "150"
+  ],
+  "slowdown_start_height": [
+    "0",
+    "0"
+  ],
+  "slowdown_start_speed": [
+    "1000",
+    "1000"
+  ],
+  "slowdown_start_acc": [
+    "100000",
+    "100000"
+  ],
+  "slowdown_end_height": [
+    "400",
+    "400"
+  ],
+  "slowdown_end_speed": [
+    "1000",
+    "1000"
+  ],
+  "slowdown_end_acc": [
+    "100000",
+    "100000"
+  ],
+  "small_perimeter_speed": [
+    "50%",
+    "50%"
+  ],
+  "small_perimeter_threshold": [
+    "0",
+    "0"
+  ],
+  "sparse_infill_acceleration": [
+    "100%",
+    "100%"
+  ],
+  "top_surface_speed": [
+    "200",
+    "300"
+  ],
+  "top_solid_infill_flow_ratio": [
+    "1",
+    "1"
+  ],
+  "travel_acceleration": [
+    "10000",
+    "10000"
+  ],
+  "travel_speed": [
+    "500",
+    "500"
+  ],
+  "top_surface_acceleration": [
+    "2000",
+    "2000"
+  ],
+  "travel_speed_z": [
+    "0",
+    "0"
+  ],
+  "vertical_shell_speed": [
+    "80%",
+    "80%"
+  ],
+  "compatible_printers": [
+    "Bambu Lab X1 Carbon 0.8 nozzle",
+    "Bambu Lab X1 0.8 nozzle",
+    "Bambu Lab P1S 0.8 nozzle",
+    "Bambu Lab X1E 0.8 nozzle"
+  ],
+  "nozzle_volume_type": [
+    "Standard"
+  ],
+  "bridge_flow": "1",
+  "elefant_foot_compensation": "0.15",
+  "top_shell_layers": "5",
+  "top_color_penetration_layers": "5",
+  "top_shell_thickness": "1.0",
+  "inherits": "fdm_filament_pla",
+  "filament_id": "GFA00",
+  "filament_cost": [
+    "24.99"
+  ],
+  "filament_density": [
+    "1.26"
+  ],
+  "filament_flow_ratio": [
+    "0.98"
+  ],
+  "filament_max_volumetric_speed": [
+    "21"
+  ],
+  "filament_vendor": [
+    "Bambu Lab"
+  ],
+  "filament_scarf_seam_type": [
+    "none"
+  ],
+  "filament_scarf_height": [
+    "10%"
+  ],
+  "filament_scarf_gap": [
+    "0%"
+  ],
+  "filament_scarf_length": [
+    "10"
+  ],
+  "filament_change_length": [
+    "5"
+  ],
+  "filament_prime_volume": [
+    "30"
+  ],
+  "impact_strength_z": [
+    "13.8"
+  ],
+  "filament_start_gcode": [
+    "; filament start gcode\n{if  (bed_temperature[current_extruder] >55)||(bed_temperature_initial_layer[current_extruder] >55)}M106 P3 S200\n{elsif(bed_temperature[current_extruder] >50)||(bed_temperature_initial_layer[current_extruder] >50)}M106 P3 S150\n{elsif(bed_temperature[current_extruder] >45)||(bed_temperature_initial_layer[current_extruder] >45)}M106 P3 S50\n{endif}\n\n{if activate_air_filtration[current_extruder] && support_air_filtration}\nM106 P3 S{during_print_exhaust_fan_speed_num[current_extruder]} \n{endif}"
+  ],
+  "additional_cooling_fan_speed": [
+    "70"
+  ],
+  "close_fan_the_first_x_layers": [
+    "1"
+  ],
+  "cool_plate_temp": [
+    "35"
+  ],
+  "cool_plate_temp_initial_layer": [
+    "35"
+  ],
+  "eng_plate_temp": [
+    "0"
+  ],
+  "eng_plate_temp_initial_layer": [
+    "0"
+  ],
+  "fan_cooling_layer_time": [
+    "100"
+  ],
+  "fan_min_speed": [
+    "100"
+  ],
+  "filament_adhesiveness_category": [
+    "100"
+  ],
+  "filament_dev_chamber_drying_bed_temperature": [
+    "70"
+  ],
+  "filament_dev_ams_drying_time": [
+    "12",
+    "12",
+    "12",
+    "12"
+  ],
+  "filament_dev_ams_drying_ams_limitations": [
+    "1",
+    "0"
+  ],
+  "filament_dev_ams_drying_heat_distortion_temperature": [
+    "45"
+  ],
+  "filament_dev_drying_cooling_temperature": [
+    "45"
+  ],
+  "filament_dev_ams_drying_temperature": [
+    "45",
+    "45",
+    "45",
+    "45"
+  ],
+  "filament_dev_drying_softening_temperature": [
+    "50"
+  ],
+  "hot_plate_temp": [
+    "55"
+  ],
+  "hot_plate_temp_initial_layer": [
+    "55"
+  ],
+  "nozzle_temperature": [
+    "220"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "220"
+  ],
+  "overhang_fan_threshold": [
+    "50%"
+  ],
+  "reduce_fan_stop_start_freq": [
+    "1"
+  ],
+  "slow_down_layer_time": [
+    "4"
+  ],
+  "slow_down_min_speed": [
+    "20"
+  ],
+  "temperature_vitrification": [
+    "45"
+  ],
+  "textured_plate_temp": [
+    "55"
+  ],
+  "textured_plate_temp_initial_layer": [
+    "55"
+  ],
+  "filament_end_gcode": [
+    "; filament end gcode \n\n"
+  ]
+}

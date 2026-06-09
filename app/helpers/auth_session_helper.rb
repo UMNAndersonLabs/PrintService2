@@ -1,0 +1,2 @@
+module AuthSessionHelper
+end

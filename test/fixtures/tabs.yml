@@ -1,0 +1,32 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: tabs
+#
+#  id         :integer          not null, primary key
+#  account    :string
+#  amount_due :float
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  user_id    :integer
+#
+one:
+  id: 1
+  account: "12345678"
+  amount_due: 1.5
+  user_id: 1
+
+two:
+  id: 2
+  account: "2000-345678-12000-620300-ST0002-CAT2000-SUB3000-CF000002"
+  amount_due: 1.5
+  user_id: 2
+
+large:
+  id: 3
+  account: "1000-12345-10000-600100"
+  amount_due: 0.1
+  created_at: <%= 3.days.ago %>
+  updated_at: <%= 3.days.ago %>
+  user_id: 1

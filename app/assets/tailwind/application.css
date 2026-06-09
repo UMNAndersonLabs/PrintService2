@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+
+
+}
+
+@layer components {
+
+    .list-element {
+        @apply px-6 py-4 text-gray-300 hover:bg-white/5 hover:text-white transition-all duration-300 cursor-pointer border-t border-white/5
+    }
+
+    .border-list {
+        @apply bg-white/1 backdrop-blur-lg border border-white/10 rounded-2xl overflow-hidden
+    }
+
+    .dropdown {
+        @apply pt-6 appearance-none min-w-72 w-auto px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white backdrop-blur-lg bg-[length:20px] bg-[right_12px_center] bg-no-repeat pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:shadow-lg focus:shadow-blue-500/25 focus:border-blue-400/50 transition-all duration-300
+    }
+
+    .dropdown-label {
+        @apply absolute left-4 top-1 text-blue-400 peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-white/40 transition-all duration-300
+    }
+
+    .bubble {
+        @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl min-h-fit min-w-full p-4;
+    }
+
+    .textbox {
+        @apply h-40 min-w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-white/40 backdrop-blur-lg resize-y focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:shadow-lg focus:shadow-blue-500/25 focus:border-blue-400/50 transition-all duration-300
+    }
+
+    .textbox-small {
+        @apply h-12 min-w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-white/40 backdrop-blur-lg resize-y focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:shadow-lg focus:shadow-blue-500/25 focus:border-blue-400/50 transition-all duration-300
+    }
+
+    .delete-button,
+    .gradient-button {
+        @apply px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl shadow-lg hover:shadow-2xl hover:shadow-purple-500/50 transform hover:-translate-y-0.5 transition-all duration-300
+    }
+
+    .gradient-button-disabled {
+        @apply px-6 py-3 bg-gray-800 text-gray-600 rounded-xl border border-gray-700 cursor-not-allowed opacity-50
+    }
+
+    .header-three {
+        @apply text-lg font-semibold text-white
+    }
+
+    .header {
+        @apply text-xl font-semibold text-white
+    }
+
+    .delete-button {
+        @apply from-red-600 to-pink-600 hover:shadow-red-500/50 mx-auto cursor-pointer
+    }
+
+    .edit_attachment {
+        @apply invisible size-0
+    }
+
+    .checkbox-generic {
+        @apply w-5 h-5 text-blue-500 bg-white/5 border-white/20 rounded-md focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-0 transition-all duration-300
+    }
+
+    #turbo-cost-estimate[busy]::after {
+        content: "Loading...";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background-image: url("spinner.svg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 50px 50px
+    }
+}

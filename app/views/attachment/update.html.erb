@@ -1,0 +1,39 @@
+<%= turbo_frame_tag "turbo-file-field" do %>
+  <ul class="border-list mt-2" id="fileList">
+    <% @files.each do |file| %>
+      <%= turbo_frame_tag "file_#{file.id}" do %>
+        <li class="list-element file-display-list-element">
+          <div class="invisible size-0 individual-cost-volume" id=<%= "file_#{file.id}_volumes" %>>
+            <%= file.to_json %>
+          </div>
+          <div class="columns-2">
+            <div class="min-w-45 text-left py-3">
+              <%= file.active_storage_attachment.filename %>
+            </div>
+            <div class="relative float-right inline-flex columns-2">
+
+              <div class="mr-3">
+                <p id=<%= "file_#{file.id}_cost_display" %>, class="individual-cost-display py-3">
+                  Cost will go here
+                </p>
+              </div>
+              <%= link_to "Delete", "/sliced_file/#{file.id}", data: { "turbo-method": :delete }, :class => "delete-button mr-3 float-right" %>
+            </div>
+          </div>
+
+        </li>
+      <% end %>
+    <% end %>
+    <%= form_for @attachment, url: "/attachments/upload" do |f| %>
+
+      <%= f.file_field :folder,
+                       multiple: true,
+                       accept: ApplicationController::THREEDOBJ,
+                       id: "fileSelect",
+                       :class => "invisible size-0",
+                       :onchange => "document.getElementById(\"autoSubmit\").click()" %>
+      <%= f.number_field :id, class: "invisible size-0" %>
+      <%= f.submit class: "invisible size-0", id: "autoSubmit", commit: "Upload File" %>
+    <% end %>
+  </ul>
+<% end %>
