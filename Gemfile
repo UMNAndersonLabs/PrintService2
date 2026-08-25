@@ -74,7 +74,7 @@ gem "dartsass", "~> 1.49"
 
 gem "tailwindcss-rails", "~> 4.4"
 
-gem "active_storage_validations", "~> 3.0"
+gem "active_storage_validations", "~> 4.1"
 
 gem "google_sign_in", "~> 1.3"
 
